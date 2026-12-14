@@ -1,0 +1,233 @@
+---
+interface Props {
+  variant: 'homepage' | 'application';
+}
+
+const { variant } = Astro.props;
+const bookingUrl = 'https://calendly.com/drosen-elyapartners/financial-mapping-meeting';
+const dialogId = 'underwriting-booking-dialog';
+---
+
+<div class:list={['underwriting-booking', `underwriting-booking--${variant}`]} data-underwriting-booking>
+  {variant === 'homepage' ? (
+    <a class="booking-link" href={bookingUrl} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls={dialogId} data-booking-trigger>
+      Already applied? Speak with underwriting <span aria-hidden="true">&rarr;</span>
+    </a>
+  ) : (
+    <aside class="booking-panel" aria-labelledby="underwriting-booking-heading">
+      <div class="booking-panel-copy">
+        <h2 id="underwriting-booking-heading">Apply first. Then let’s discuss your options.</h2>
+        <p>Submit your application so our underwriting team can review your business and financing needs. Then book a call to clarify your options and discuss the next steps.</p>
+      </div>
+      <a class="booking-action" href={bookingUrl} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls={dialogId} data-booking-trigger>
+        Already applied? Book an underwriting call
+      </a>
+    </aside>
+  )}
+
+  <dialog id={dialogId} class="booking-dialog" aria-labelledby="underwriting-dialog-title" aria-describedby="underwriting-dialog-description">
+    <header class="booking-dialog-header">
+      <h2 id="underwriting-dialog-title">Book a call with underwriting</h2>
+      <button class="booking-close" type="button" data-booking-close autofocus>Close</button>
+      <p id="underwriting-dialog-description">Submit your application before booking so we can review your business and discuss suitable financing options.</p>
+    </header>
+    <div class="booking-calendar" data-booking-calendar></div>
+    <footer class="booking-dialog-footer">
+      <p class="booking-status" role="status" data-booking-status>Loading calendar…</p>
+      <a class="booking-fallback" href={bookingUrl} target="_blank" rel="noopener noreferrer">Open Calendly in a new tab <span aria-hidden="true">&rarr;</span></a>
+    </footer>
+  </dialog>
+</div>
+
+<style>
+  .underwriting-booking--homepage { margin-top: var(--s2); }
+  .booking-link {
+    display: inline-flex; align-items: center; gap: .7ch;
+    min-height: calc(var(--s4) + var(--s1));
+    color: var(--gold-soft); font-size: var(--t-body); font-weight: 500;
+    text-underline-offset: var(--s1);
+  }
+  .booking-link:hover { color: var(--white); text-decoration: underline; }
+  .booking-link:active { color: var(--gold); }
+
+  .booking-panel {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4);
+    padding: var(--s3); margin-bottom: var(--s4);
+    border-top: var(--radius) solid var(--gold);
+    background: var(--navy); color: var(--paper);
+  }
+  .booking-panel-copy { flex: 1 1 calc(var(--s6) * 5); }
+  .booking-panel h2 { font-size: var(--t-h3); line-height: 1.2; text-wrap: balance; }
+  .booking-panel p {
+    margin-top: var(--s2); max-width: 70ch;
+    color: var(--paper-70); font-size: var(--t-body); line-height: 1.55;
+  }
+  .booking-action {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: calc(var(--s4) + var(--s1)); padding: var(--s2);
+    border: 1px solid var(--gold); border-radius: var(--radius);
+    color: var(--gold-soft); font-size: var(--t-body); font-weight: 600;
+    line-height: 1.4; text-align: center;
+  }
+  .booking-action:hover { background: var(--gold); color: var(--navy); }
+  .booking-action:active { background: var(--gold-soft); color: var(--navy); }
+
+  .booking-dialog {
+    width: min(calc(100% - var(--s2) * 2), calc(var(--s6) * 11));
+    height: min(calc(100vh - var(--s2) * 2), calc(var(--s6) * 8));
+    height: min(calc(100dvh - var(--s2) * 2), calc(var(--s6) * 8));
+    max-width: none; max-height: calc(100% - var(--s2) * 2);
+    padding: 0; border: 1px solid var(--hair-dark); border-radius: var(--radius);
+    overflow: hidden; background: var(--white); color: var(--ink); text-align: left;
+  }
+  .booking-dialog[open] { display: flex; flex-direction: column; }
+  .booking-dialog::backdrop { background: color-mix(in srgb, var(--navy-900) 80%, transparent); }
+  .booking-dialog-header {
+    flex: none; display: grid; grid-template-columns: 1fr auto; align-items: start;
+    gap: var(--s1) var(--s2); padding: var(--s2) var(--s3);
+    background: var(--navy); color: var(--paper);
+  }
+  .booking-dialog-header h2 { align-self: center; font-size: var(--t-h3); line-height: 1.2; }
+  .booking-dialog-header p {
+    grid-column: 1 / -1; max-width: 80ch;
+    color: var(--paper-70); font-size: var(--t-body); line-height: 1.5;
+  }
+  .booking-close {
+    min-width: calc(var(--s4) + var(--s1)); min-height: calc(var(--s4) + var(--s1));
+    padding: var(--s1); border: 1px solid var(--paper-45); border-radius: var(--radius);
+    background: transparent; color: var(--paper); font: inherit; cursor: pointer;
+  }
+  .booking-close:hover { border-color: var(--gold-soft); color: var(--gold-soft); }
+  .booking-close:active { background: var(--navy-700); }
+  .booking-calendar { flex: 1; min-height: 0; overflow: hidden; }
+  .booking-calendar :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  .booking-dialog-footer {
+    flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0 var(--s3); padding: var(--s1) var(--s3);
+    border-top: 1px solid var(--hair-dark); background: var(--paper);
+  }
+  .booking-status { flex: 1 1 calc(var(--s6) * 3); font-size: var(--t-body); line-height: 1.45; }
+  .booking-fallback {
+    display: inline-flex; align-items: center; gap: .7ch;
+    min-height: calc(var(--s4) + var(--s1));
+    color: var(--navy); font-size: var(--t-body); font-weight: 500;
+    text-decoration: underline; text-underline-offset: var(--s1);
+  }
+  .booking-fallback:hover { text-decoration-thickness: var(--radius); }
+  .booking-fallback:active { color: var(--navy-700); }
+  .booking-link:focus-visible, .booking-action:focus-visible, .booking-close:focus-visible {
+    outline: var(--radius) solid var(--gold-soft); outline-offset: var(--s1);
+  }
+  .booking-fallback:focus-visible { outline: var(--radius) solid var(--navy); outline-offset: calc(var(--s1) / 2); }
+
+  @media (max-width: 680px) {
+    .underwriting-booking--homepage { text-align: center; }
+    .booking-link { justify-content: center; }
+    .booking-panel { padding: var(--s3) var(--s2); }
+    .booking-action { width: 100%; }
+    .booking-dialog { width: calc(100% - var(--s1) * 2); max-height: calc(100% - var(--s1) * 2); }
+    .booking-dialog-header, .booking-dialog-footer { padding-inline: var(--s2); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-underwriting-booking]').forEach((component) => {
+    const trigger = component.querySelector<HTMLAnchorElement>('[data-booking-trigger]');
+    const dialog = component.querySelector<HTMLDialogElement>('dialog');
+    const closeButton = component.querySelector<HTMLButtonElement>('[data-booking-close]');
+    const calendar = component.querySelector<HTMLElement>('[data-booking-calendar]');
+    const status = component.querySelector<HTMLElement>('[data-booking-status]');
+    if (!trigger || !dialog || !closeButton || !calendar || !status || typeof dialog.showModal !== 'function') return;
+
+    let iframe: HTMLIFrameElement | undefined;
+    let frameLoaded = false;
+    let loadingTimer: number | undefined;
+    let restoreScroll: (() => void) | undefined;
+    let backdropPointerDown = false;
+
+    const clearLoadingTimer = () => {
+      window.clearTimeout(loadingTimer);
+      loadingTimer = undefined;
+    };
+
+    const showLoadingFeedback = () => {
+      clearLoadingTimer();
+      if (frameLoaded) return;
+      status.textContent = 'Loading calendar…';
+      loadingTimer = window.setTimeout(() => {
+        status.textContent = 'The calendar is taking longer than expected. Use the link below to open it directly.';
+      }, 12000);
+    };
+
+    trigger.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
+
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
+      try {
+        dialog.showModal();
+      } catch {
+        // Retain the real link when the browser cannot open a modal.
+        return;
+      }
+      event.preventDefault();
+
+      const bodyStyle = document.body.style;
+      const lockedProperties = ['position', 'top', 'left', 'width', 'overflow'];
+      const previousStyles = lockedProperties.map((property) => [property, bodyStyle.getPropertyValue(property), bodyStyle.getPropertyPriority(property)] as const);
+      bodyStyle.position = 'fixed';
+      bodyStyle.top = `${-scrollY}px`;
+      bodyStyle.left = `${-scrollX}px`;
+      bodyStyle.width = '100%';
+      bodyStyle.overflow = 'hidden';
+      restoreScroll = () => {
+        previousStyles.forEach(([property, value, priority]) => {
+          if (value) bodyStyle.setProperty(property, value, priority);
+          else bodyStyle.removeProperty(property);
+        });
+        const rootStyle = document.documentElement.style;
+        const behavior = rootStyle.getPropertyValue('scroll-behavior');
+        const priority = rootStyle.getPropertyPriority('scroll-behavior');
+        rootStyle.setProperty('scroll-behavior', 'auto');
+        window.scrollTo(scrollX, scrollY);
+        if (behavior) rootStyle.setProperty('scroll-behavior', behavior, priority);
+        else rootStyle.removeProperty('scroll-behavior');
+      };
+
+      showLoadingFeedback();
+      if (!iframe) {
+        // No application data is read or appended to the booking URL.
+        iframe = document.createElement('iframe');
+        iframe.title = 'Schedule an underwriting call with Elya Partners on Calendly';
+        iframe.src = trigger.href;
+        iframe.addEventListener('load', () => {
+          frameLoaded = true;
+          clearLoadingTimer();
+          // A cross-origin load event cannot confirm that Calendly is usable.
+          status.textContent = 'If the calendar doesn’t appear, use the link below.';
+        }, { once: true });
+        calendar.appendChild(iframe);
+      }
+    });
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      clearLoadingTimer();
+      restoreScroll?.();
+      restoreScroll = undefined;
+      trigger.focus({ preventScroll: true });
+    });
+
+    const isOutsideDialog = (event: MouseEvent) => {
+      const bounds = dialog.getBoundingClientRect();
+      return event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
+    };
+    dialog.addEventListener('pointerdown', (event) => {
+      backdropPointerDown = event.target === dialog && isOutsideDialog(event);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (backdropPointerDown && event.target === dialog && isOutsideDialog(event)) dialog.close();
+      backdropPointerDown = false;
+    });
+  });
+</script>
