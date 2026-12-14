@@ -11,15 +11,18 @@ import UnderwritingBooking from '../components/UnderwritingBooking.astro';
 
   <!-- HEADER BAND -->
   <section class="app-head">
-    <div class="glow"></div>
     <div class="inner">
-      <h1>Business <em>application.</em></h1>
-      <p class="sub">A few details about your business and financing needs.<br />Apply in about 3 minutes and get immediate attention from our team.</p>
+      <div class="application-intro">
+        <h1>Business <em>application.</em></h1>
+        <p class="sub">Complete your application in 2 minutes and get immediate attention from our team.</p>
+      </div>
+      <div class="booking-column">
+        <UnderwritingBooking variant="application" />
+      </div>
     </div>
   </section>
 
   <div class="shell" id="formShell">
-    <UnderwritingBooking variant="application" />
     <FundingApplication />
   </div>
 
@@ -29,14 +32,23 @@ import UnderwritingBooking from '../components/UnderwritingBooking.astro';
 <style>
   /* header band */
   .app-head {
-    background: var(--navy); color: var(--paper); position: relative; overflow: hidden;
-    padding: clamp(3rem,6vw,5.5rem) 0 clamp(2.6rem,5vw,4rem);
+    background: var(--navy); color: var(--paper);
+    padding-block: var(--s4);
   }
-  .app-head .glow { position: absolute; inset: 0; background: radial-gradient(90% 120% at 92% -10%, rgba(194,160,91,.16), transparent 55%); }
-  .app-head .inner { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding-inline: var(--gutter); text-align: center; }
-  .app-head h1 { font-size: clamp(2.6rem,6vw,5rem); font-weight: 360; max-width: 18ch; margin-inline: auto; }
+  .app-head .inner {
+    display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center; gap: var(--s4);
+    max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter);
+  }
+  .app-head h1 { font-size: clamp(var(--s4), 4vw, var(--s5)); font-weight: 360; text-wrap: balance; }
   .app-head h1 em { font-style: italic; color: var(--gold-soft); font-weight: 300; }
-  .app-head .sub { margin: 1.4rem auto 0; max-width: 56ch; color: var(--paper-70); font-weight: 300; font-size: clamp(1.15rem,1.6vw,1.4rem); line-height: 1.6; }
+  .app-head .sub { margin-top: var(--s2); max-width: 52ch; color: var(--paper-70); font-size: var(--t-body); line-height: 1.55; }
+  .booking-column { min-width: 0; border-left: 1px solid var(--hair-light); padding-left: var(--s4); }
+
+  @media (max-width: 680px) {
+    .app-head .inner { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+    .booking-column { border-left: 0; border-top: 1px solid var(--hair-light); padding: var(--s3) 0 0; }
+  }
 
   /* layout */
   .shell {
